@@ -8183,6 +8183,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 411635016}
   m_SourcePrefab: {fileID: 100100000, guid: 0d70c23b019db0d419aa0613d9bf617e, type: 3}
+--- !u!4 &1418815847 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2228344722009206784, guid: 0d70c23b019db0d419aa0613d9bf617e, type: 3}
+  m_PrefabInstance: {fileID: 1418815846}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1419268383
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11867,6 +11872,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   player: {fileID: 841133787}
+  Lever: {fileID: 1418815847}
+  duration: 2
   range: 2.5
 --- !u!4 &2126936763 stripped
 Transform:
