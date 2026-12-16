@@ -1,33 +1,34 @@
 using UnityEngine;
 using System.Collections;
+using static Unity.VisualScripting.Member;
 
 
 public class FadingDome : MonoBehaviour
 {
-
     public Renderer dome;
     public GameObject lamps;
-    public Transform lever;
     public float leverAngle = -50f;
     public float duration = 4f;
     bool used;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] DomeSwitch DSwitch;
+    void OnEnable()
     {
-        
+        if (DSwitch != null) DSwitch.DomeFade.AddListener(StartFade);
+    }
+    void OnDisable()
+    {
+        if (DSwitch != null) DSwitch.DomeFade.RemoveListener(StartFade);
     }
 
-    // Update is called once per frame
-    void Update()
+    void StartFade()
     {
-        
+        StartCoroutine(Fade());
     }
 
     IEnumerator Fade()
     {
         used = true;
-        if (lever) lever.rotation = Quaternion.AngleAxis(leverAngle, Vector3.right) * lever.rotation;
         if (lamps) lamps.SetActive(false);
 
         Material mat = dome.material;
