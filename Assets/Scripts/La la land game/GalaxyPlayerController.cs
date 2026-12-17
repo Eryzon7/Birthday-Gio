@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 /// Mario-Galaxy style movement. Inherits PlayerControls, so it reuses
 /// moveSpeed, jumpHeight, turnSpeed, cameraTransform and the WASD/Space input helpers.
@@ -16,11 +17,14 @@ public class GalaxyPlayerController : PlayerControls
     [Tooltip("Outside every planet's range you fall with normal gravity (down). Falling this far below your last safe spot respawns you.")]
     public float respawnDepth = 50f;
 
+    [SerializeField] DomeSwitch DSwitch;
+
     Rigidbody rb;
     CapsuleCollider capsule;
     Vector2 moveInput;
     bool jumpQueued;
     bool grounded;
+    bool LeverSwitched = false;
     Vector3 lastSafePosition;
 
     public bool IsGrounded => grounded;
@@ -29,6 +33,15 @@ public class GalaxyPlayerController : PlayerControls
     {
         get => rb.linearVelocity;
         set => rb.linearVelocity = value;
+    }
+
+    void OnEnable()
+    {
+        if (DSwitch != null) DSwitch.DomeFade.AddListener(GravitySwitched);
+    }
+    void OnDisable()
+    {
+        if (DSwitch != null) DSwitch.DomeFade.RemoveListener(GravitySwitched);
     }
 
     protected override void Awake()
@@ -103,7 +116,16 @@ public class GalaxyPlayerController : PlayerControls
         vertical -= up * g * dt;
 
         if (jumpQueued && grounded)
-            vertical = up * Mathf.Sqrt(2f * g * jumpHeight * jumpHeightMultiplier);
+        {
+            if (LeverSwitched)
+            {
+                vertical = up * Mathf.Sqrt(2f * g * jumpHeight * jumpHeightMultiplier);
+            }
+            else
+            {
+                vertical = up * Mathf.Sqrt(2f * g * jumpHeight);
+            }
+        }   
         jumpQueued = false;
 
         Velocity = lateral + vertical;
@@ -119,5 +141,10 @@ public class GalaxyPlayerController : PlayerControls
     {
         float length = capsule.height * 0.5f * Mathf.Abs(transform.lossyScale.y) + groundCheckExtra;
         return Physics.Raycast(rb.position, -up, length, groundMask, QueryTriggerInteraction.Ignore);
+    }
+
+    void GravitySwitched()
+    {
+        LeverSwitched = true;
     }
 }

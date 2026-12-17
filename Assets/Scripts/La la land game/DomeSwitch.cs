@@ -24,18 +24,20 @@ public class DomeSwitch : MonoBehaviour
         if (inRange && Keyboard.current.eKey.wasPressedThisFrame)
         {
             Debug.Log("Button pressed!");
-            DomeFade.Invoke();
+            StartCoroutine(LeverFlip());
         }
     }
     IEnumerator LeverFlip()
     {
         for (float t = 0; t < duration; t += Time.deltaTime)
         {
-           // Lever.rotation = 1f - t / duration;
-           // mat.color = color;
+            float angle = Mathf.Lerp(-70f, 70f, t / duration);
+            Lever.localRotation = Quaternion.Euler(angle, 0f, 0f);
             yield return null;
         }
-       // dome.enabled = false;
+
+        Lever.localRotation = Quaternion.Euler(70f, 0f, 0f); // end exactly at 70
+        DomeFade.Invoke();
     }
 
     void OnDrawGizmosSelected()
