@@ -12,6 +12,7 @@ public class FadingDome : MonoBehaviour
     bool used;
 
     [SerializeField] DomeSwitch DSwitch;
+
     void OnEnable()
     {
         if (DSwitch != null) DSwitch.DomeFade.AddListener(StartFade);
